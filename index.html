@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Q12 自检 · 抽题</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0e151d;
+    --ink-2:#18222d;
+    --paper:#f4efe4;
+    --paper-edge:#e6dfcd;
+    --card-ink:#222a31;
+    --muted:#8693a0;
+    --muted-soft:#5b6873;
+    --gold:#e0a94e;
+    --line:rgba(255,255,255,.08);
+
+    --t-base:#6f9f86;
+    --t-self:#e0a94e;
+    --t-team:#6f93b8;
+    --t-grow:#c97e6b;
+
+    --serif:"Noto Serif SC","Songti SC",STSong,serif;
+    --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;}
+  body{
+    font-family:var(--sans);
+    color:#cdd6e0;
+    background:
+      radial-gradient(120% 90% at 50% -10%, #213140 0%, var(--ink-2) 38%, var(--ink) 100%);
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding:48px 24px 64px;
+  }
+
+  /* ---------- header ---------- */
+  .head{max-width:760px;width:100%;text-align:center;}
+  .eyebrow{
+    font-size:12px;letter-spacing:.34em;text-transform:uppercase;
+    color:var(--gold);font-weight:700;margin:0 0 18px;
+    display:inline-flex;align-items:center;gap:12px;
+  }
+  .eyebrow::before,.eyebrow::after{
+    content:"";width:26px;height:1px;background:linear-gradient(90deg,transparent,var(--gold));
+  }
+  .eyebrow::before{background:linear-gradient(90deg,var(--gold),transparent);}
+  h1{
+    font-family:var(--serif);font-weight:700;
+    font-size:clamp(30px,5vw,46px);line-height:1.2;margin:0 0 14px;
+    color:#f3f6fa;
+  }
+  .lede{
+    font-size:15px;line-height:1.85;color:var(--muted);
+    max-width:540px;margin:0 auto;
+  }
+  .lede b{color:#dfe6ee;font-weight:500;}
+
+  /* ---------- stage ---------- */
+  .stage{
+    width:100%;max-width:880px;margin-top:44px;
+    min-height:360px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+  }
+
+  /* resting state: facedown fanned deck */
+  .deck{position:relative;width:150px;height:210px;margin:8px auto 26px;}
+  .deck .back{
+    position:absolute;inset:0;border-radius:14px;
+    background:linear-gradient(160deg,#243443,#1a2832);
+    border:1px solid rgba(224,169,78,.28);
+    box-shadow:0 14px 30px rgba(0,0,0,.45);
+  }
+  .deck .back:nth-child(1){transform:rotate(-9deg) translateY(4px);}
+  .deck .back:nth-child(2){transform:rotate(-4deg) translateY(2px);}
+  .deck .back:nth-child(3){transform:rotate(0deg);}
+  .deck .back:nth-child(4){transform:rotate(4deg) translateY(2px);}
+  .deck .back:nth-child(5){transform:rotate(9deg) translateY(4px);}
+  .deck .back:last-child::after{
+    content:"Q12";
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    font-family:var(--serif);font-weight:700;font-size:34px;
+    color:rgba(224,169,78,.85);letter-spacing:.04em;
+  }
+  .deck .back:last-child::before{
+    content:"";position:absolute;inset:12px;border-radius:8px;
+    border:1px solid rgba(224,169,78,.2);
+  }
+  .hint{color:var(--muted-soft);font-size:13.5px;letter-spacing:.04em;margin:0;}
+
+  /* drawn cards */
+  .cards{
+    display:flex;flex-wrap:wrap;gap:22px;justify-content:center;width:100%;
+  }
+  .scene{width:236px;height:312px;perspective:1400px;}
+  .card{
+    position:relative;width:100%;height:100%;
+    transform-style:preserve-3d;
+    transform:rotateY(180deg);
+    transition:transform .7s cubic-bezier(.2,.7,.2,1.05);
+  }
+  .card.in{
+    animation:deal .5s cubic-bezier(.2,.8,.2,1) backwards;
+  }
+  .card.reveal{transform:rotateY(0deg);}
+  @keyframes deal{
+    from{opacity:0;transform:rotateY(180deg) translateY(34px) scale(.94);}
+    to{opacity:1;transform:rotateY(180deg) translateY(0) scale(1);}
+  }
+
+  .face{
+    position:absolute;inset:0;border-radius:16px;
+    backface-visibility:hidden;-webkit-backface-visibility:hidden;
+    overflow:hidden;
+  }
+  .face.front{
+    background:
+      linear-gradient(180deg,var(--paper) 0%,#efe9dc 100%);
+    border:1px solid var(--paper-edge);
+    box-shadow:0 22px 40px rgba(0,0,0,.5);
+    padding:30px 26px;
+    display:flex;flex-direction:column;
+    align-items:center;justify-content:center;text-align:center;
+  }
+  .face.front::after{ /* paper grain hairline frame */
+    content:"";position:absolute;inset:10px;border-radius:10px;
+    border:1px solid rgba(34,42,49,.10);pointer-events:none;
+  }
+  .face.back{
+    transform:rotateY(180deg);
+    background:linear-gradient(160deg,#243443,#19262f);
+    border:1px solid rgba(224,169,78,.28);
+    box-shadow:0 22px 40px rgba(0,0,0,.5);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .face.back span{
+    font-family:var(--serif);font-weight:700;font-size:40px;
+    color:rgba(224,169,78,.85);
+  }
+  .face.back::before{
+    content:"";position:absolute;inset:14px;border-radius:10px;
+    border:1px solid rgba(224,169,78,.18);
+  }
+
+  /* front content */
+  .cardtop{display:none;}
+  .q{
+    font-family:var(--serif);font-weight:500;
+    font-size:21px;line-height:1.7;color:var(--card-ink);
+    margin:0;
+  }
+
+  /* ---------- controls ---------- */
+  .controls{margin-top:40px;display:flex;flex-direction:column;align-items:center;gap:14px;}
+  .draw{
+    font-family:var(--sans);font-weight:700;font-size:16px;letter-spacing:.06em;
+    color:#1a130a;background:linear-gradient(180deg,#f0bd64,var(--gold));
+    border:none;border-radius:999px;padding:15px 42px;cursor:pointer;
+    box-shadow:0 10px 26px rgba(224,169,78,.32);
+    transition:transform .15s ease,box-shadow .2s ease,filter .2s ease;
+  }
+  .draw:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(224,169,78,.42);}
+  .draw:active{transform:translateY(0);filter:brightness(.97);}
+  .draw:focus-visible{outline:3px solid #fff3;outline-offset:3px;}
+  .draw[disabled]{opacity:.55;cursor:default;transform:none;box-shadow:none;}
+
+  .foot{margin-top:46px;font-size:12px;color:var(--muted-soft);letter-spacing:.05em;text-align:center;}
+
+  @media (max-width:560px){
+    body{padding:34px 16px 48px;}
+    .scene{width:100%;max-width:330px;height:286px;}
+    .cards{gap:16px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .card{transition:none;}
+    .card.in{animation:none;opacity:1;}
+  }
+</style>
+</head>
+<body>
+
+  <header class="head">
+    <p class="eyebrow">盖洛普 · Q12 标尺</p>
+    <p class="lede">Q12 是测量工作环境最核心的十二个问题。每次抽 <b>3 道不重复</b>的题，放慢一点，对照当下的状态认真想一想。</p>
+  </header>
+
+  <main class="stage" id="stage">
+    <!-- resting deck -->
+    <div id="rest">
+      <div class="deck" aria-hidden="true">
+        <div class="back"></div><div class="back"></div><div class="back"></div><div class="back"></div><div class="back"></div>
+      </div>
+      <p class="hint">12 题已洗匀，点击下方抽取</p>
+    </div>
+    <!-- drawn cards render here -->
+    <div class="cards" id="cards" hidden></div>
+  </main>
+
+  <div class="controls">
+    <button class="draw" id="drawBtn">抽 3 题</button>
+  </div>
+
+  <p class="foot">题库来源：盖洛普 Q12 员工敬业度问卷 · 共 12 题</p>
+
+<script>
+  const TIERS = {
+    base:{name:"基本需求", color:"#6f9f86"},
+    self:{name:"个体认可", color:"#e0a94e"},
+    team:{name:"团队协作", color:"#6f93b8"},
+    grow:{name:"成长发展", color:"#c97e6b"},
+  };
+
+  const QUESTIONS = [
+    {n:1,  tier:"base", t:"我知道对我的工作要求吗？"},
+    {n:2,  tier:"base", t:"我有做好我的工作所需要的材料和设备吗？"},
+    {n:3,  tier:"self", t:"在工作中，我每天都有机会做我最擅长做的事吗？"},
+    {n:4,  tier:"self", t:"在过去的七天里，我因工作出色而受到表扬吗？"},
+    {n:5,  tier:"self", t:"我觉得我的主管或同事关心我的个人情况吗？"},
+    {n:6,  tier:"self", t:"工作单位有人鼓励我的发展吗？"},
+    {n:7,  tier:"team", t:"在工作中，我觉得我的意见受到重视吗？"},
+    {n:8,  tier:"team", t:"公司的使命或目标，使我觉得我的工作重要吗？"},
+    {n:9,  tier:"team", t:"我的同事们致力于高质量的工作吗？"},
+    {n:10, tier:"team", t:"我在工作单位有一个最要好的朋友吗？"},
+    {n:11, tier:"grow", t:"在过去的六个月内，工作单位有人和我谈及我的进步吗？"},
+    {n:12, tier:"grow", t:"过去一年里，我在工作中有机会学习和成长吗？"},
+  ];
+
+  const DRAW = 3;
+  const rest   = document.getElementById("rest");
+  const cards  = document.getElementById("cards");
+  const btn    = document.getElementById("drawBtn");
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // pick DRAW unique questions (partial Fisher–Yates)
+  function pickUnique(){
+    const pool = QUESTIONS.slice();
+    const out = [];
+    for(let i=0;i<DRAW;i++){
+      const idx = Math.floor(Math.random()*pool.length);
+      out.push(pool.splice(idx,1)[0]);
+    }
+    return out;
+  }
+
+  function cardHTML(q){
+    return `
+      <div class="scene">
+        <div class="card">
+          <div class="face back"><span>Q12</span></div>
+          <div class="face front">
+            <p class="q">${q.t}</p>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  function draw(){
+    btn.disabled = true;
+    rest.hidden = true;
+    cards.hidden = false;
+    cards.innerHTML = pickUnique().map(cardHTML).join("");
+
+    const els = cards.querySelectorAll(".card");
+    if(reduce){
+      els.forEach(c=>c.classList.add("reveal"));
+      finish();
+      return;
+    }
+    // deal in, then flip to reveal — staggered
+    els.forEach((c,i)=>{
+      c.style.animationDelay = (i*0.12)+"s";
+      c.classList.add("in");
+      setTimeout(()=>c.classList.add("reveal"), 480 + i*150);
+    });
+    setTimeout(finish, 480 + (els.length-1)*150 + 720);
+  }
+
+  function finish(){
+    btn.disabled = false;
+    btn.textContent = "再抽一次";
+  }
+
+  btn.addEventListener("click", draw);
+</script>
+</body>
+</html>
